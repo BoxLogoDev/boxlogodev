@@ -36,7 +36,7 @@ I build practical systems around **SAP ops automation**, **AI agents**, and **de
 
 FI · CO · TR · MM · SD · PP · HCM · SFSF · ABAP · S/4 Migration · BTP · BASIS — 12개 모듈을 커버하는 SAP 스킬/에이전트 플러그인 마켓
 
-`JavaScript` · ![Stars](https://img.shields.io/github/stars/BoxLogoDev/sapstack?style=social)
+`TypeScript` · ![Stars](https://img.shields.io/github/stars/BoxLogoDev/sapstack?style=social)
 
 </td>
 <td width="50%" valign="top">
@@ -63,12 +63,12 @@ FastAPI + ChromaDB + Azure OpenAI — SAP 운영 지식을 RAG로 구조화하�
 </td>
 <td width="50%" valign="top">
 
-### 📚 [lswiki0906](https://github.com/BoxLogoDev/lswiki0906)
-**개발/운영 지식 개인 위키**
+### ⚙️ [Craftexe](https://github.com/BoxLogoDev/Craftexe)
+**Codex/Claude CLI 운영 자동화 레이어**
 
-재사용 가능한 문서 자산을 축적하는 엔지니어링 지식 베이스
+모드 정책 · 워크플로 · 실행 안정성 — 코딩 에이전트를 실무에서 굴리기 위한 운영 레이어
 
-`TypeScript` · ![Stars](https://img.shields.io/github/stars/BoxLogoDev/lswiki0906?style=social)
+`TypeScript` · ![Stars](https://img.shields.io/github/stars/BoxLogoDev/Craftexe?style=social)
 
 </td>
 </tr>
