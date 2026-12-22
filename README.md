@@ -1,124 +1,41 @@
-<div align="center">
+# Forward deployed engineer, rooted in SAP
 
-# Hey, I'm BoxLogo Dev 👋
+I'm an SAP consultant and ABAP developer in Seoul. SAP is the system many large companies use to run finance, purchasing and production, so a mistake there ends up in the books. I have worked on SAP projects since 2021, first in ABAP development across modules and since 2024 in finance and treasury. Now I also build AI tools for the people who use and run those systems.
 
-**SAP 도메인 기반 운영 자동화와 AI 워크플로우를 만드는 개발자**
+Running SAP in production taught me to start with the workflow, not the model. I find the step where work gets stuck, build for that step, test it on real support questions, and stay on after go-live. The AI gathers evidence and proposes; a person accountable for the system approves the change.
 
-I build practical systems around **SAP ops automation**, **AI agents**, and **developer workflows**.
+> SAP 현장에서 일하는 컨설턴트이자 ABAP 개발자입니다. 업무가 막히는 지점을 찾아 AI 도구를 만들고, 실제 문의로 검증한 뒤 운영까지 맡습니다.
 
-[![Blog](https://img.shields.io/badge/Blog-FF6B35?style=for-the-badge&logo=rss&logoColor=white)](https://www.boxlogodev.com)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/boxlogodev/)
-[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/BoxLogoDev)
+[Blog](https://www.boxlogodev.com/en) · [LinkedIn](https://www.linkedin.com/in/boxlogodev/) · [npm](https://www.npmjs.com/package/@boxlogodev/sapstack-mcp)
 
-</div>
+## What I've put into production at work
 
----
+- **A knowledge service for SAP operations.** It answers support questions and cannot change the SAP system (read-only RAG + MCP). Strict accuracy on a 295-question eval set rose from 76% to 97%, with a separate 47-question set held out to catch overfitting. After rollout to all ERP users at a manufacturer, simple support inquiries fell by more than 80%.
+- **An AI desktop assistant for SAP users.** Company sign-in, group-based access, masking of personal data, and a way to request changes without leaving the app.
+- **Rollouts of S/4HANA, SAP's current ERP.** I led the rollout for one business unit and am delivering a second, covering consulting and ABAP development. I also run finance and treasury operations for 30+ overseas entities.
 
-## 🎯 Focus
+## Independent and open-source work
 
-> 반복되는 운영 업무를 시스템으로 바꾸고, AI로 자동화합니다.
+**[vibing-steampunk](https://github.com/oisee/vibing-steampunk)** is an open-source project by [oisee](https://github.com/oisee) that lets AI agents work with ABAP, SAP's programming language, over MCP. Four of my fixes are merged. Most of them stop the tool from telling an agent something untrue about the SAP system:
 
-- **SAP Operations Automation** — SAP 운영 현장의 반복 업무를 자동화
-- **AI Agent Systems** — 실무에서 쓸 수 있는 AI 에이전트 설계
-- **Developer Workflows** — 개발 도구와 워크플로우 최적화
-- **Product-Minded Tools** — 실용적인 내부 도구와 프로토타입
+| Fix | What changed |
+|---|---|
+| [#424](https://github.com/oisee/vibing-steampunk/pull/424) | Activating an object that doesn't exist is no longer reported as a success |
+| [#425](https://github.com/oisee/vibing-steampunk/pull/425) | Syntax check no longer breaks when it is given a source URL |
+| [#426](https://github.com/oisee/vibing-steampunk/pull/426) | Features are no longer reported as missing because the server refuses the `OPTIONS` method |
+| [#427](https://github.com/oisee/vibing-steampunk/pull/427) | Export no longer ignores `file_path` and saves somewhere else without saying so |
 
----
+**[BoxLogo ERP Status](https://www.boxlogodev.com/en/product/sapstack)** (formerly sapstack) is my own product, a Windows app that helps SAP users work through incidents. It proposes causes, says what evidence would rule each one out, and pairs every fix with a rollback. The app's source is private. The MCP server is on npm under the MIT license as [`@boxlogodev/sapstack-mcp`](https://www.npmjs.com/package/@boxlogodev/sapstack-mcp).
 
-## 🚀 Selected Projects
+**[Argus](https://github.com/BoxLogoDev/argus-counts)** is a hackathon prototype for warehouse stock counts. SAM 3.1 counts the boxes in a photo and the code compares that count with the book quantity. Live model calls have run only on one generated photo and crops of it, so accuracy in a real warehouse is untested. The repo uses a mock counter by default.
 
-<table>
-<tr>
-<td width="50%" valign="top">
+**[SayToPay](https://github.com/BoxLogoDev/saytopay)** is a hackathon prototype that turns one sentence into a PayPal sandbox order. The model picks items and quantities, with a rules parser as fallback. The server sets every price.
 
-### 🧩 [sapstack](https://github.com/BoxLogoDev/sapstack)
-**Universal SAP Skills & Agents for Claude Code**
+**[GovHelpers](https://www.govhelpers.com)** is a public guide to Korean government support programs that I built and run.
 
-FI · CO · TR · MM · SD · PP · HCM · SFSF · ABAP · S/4 Migration · BTP · BASIS — 12개 모듈을 커버하는 SAP 스킬/에이전트 플러그인 마켓
+## Tools and background
 
-`TypeScript` · ![Stars](https://img.shields.io/github/stars/BoxLogoDev/sapstack?style=social)
-
-</td>
-<td width="50%" valign="top">
-
-### 🏛️ govhelper <sub>🔒 private</sub>
-**AI 기반 정부지원사업 매칭 플랫폼**
-
-AI-powered Government Support Program Matching — 사업자 조건에 맞는 정부지원사업을 자동 매칭
-
-`TypeScript` · [Live →](https://govhelpers.com)
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-### 🤖 [sap-assistant-desktop](https://github.com/BoxLogoDev/sap-assistant-desktop)
-**RAG 기반 SAP 운영 Q&A 데스크톱 봇**
-
-FastAPI + ChromaDB + Azure OpenAI — SAP 운영 지식을 RAG로 구조화하여 현업 담당자가 즉시 답을 얻는 시스템
-
-`TypeScript` · `Python` · ![Stars](https://img.shields.io/github/stars/BoxLogoDev/sap-assistant-desktop?style=social)
-
-</td>
-<td width="50%" valign="top">
-
-### ⚙️ [Craftexe](https://github.com/BoxLogoDev/Craftexe)
-**Codex/Claude CLI 운영 자동화 레이어**
-
-모드 정책 · 워크플로 · 실행 안정성 — 코딩 에이전트를 실무에서 굴리기 위한 운영 레이어
-
-`TypeScript` · ![Stars](https://img.shields.io/github/stars/BoxLogoDev/Craftexe?style=social)
-
-</td>
-</tr>
-</table>
-
----
-
-## 🛠️ Tech Stack
-
-<div align="center">
-
-![Claude](https://img.shields.io/badge/Claude-D97757?style=flat-square&logo=anthropic&logoColor=white)
-![Codex](https://img.shields.io/badge/Codex-412991?style=flat-square&logo=data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMzIwIDMyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBmaWxsPSJ3aGl0ZSIgZD0ibTI5Ny4wNiAxMzAuOTdjNy4yNi0yMS43OSA0Ljc2LTQ1LjY2LTYuODUtNjUuNDgtMTcuNDYtMzAuNC01Mi41Ni00Ni4wNC04Ni44NC0zOC42OC0xNS4yNS0xNy4xOC0zNy4xNi0yNi45NS02MC4xMy0yNi44MS0zNS4wNC0uMDgtNjYuMTMgMjIuNDgtNzYuOTEgNTUuODItMjIuNTEgNC42MS00MS45NCAxOC43LTUzLjMxIDM4LjY3LTE3LjU5IDMwLjMyLTEzLjU4IDY4LjU0IDkuOTIgOTQuNTQtNy4yNiAyMS43OS00Ljc2IDQ1LjY2IDYuODUgNjUuNDggMTcuNDYgMzAuNCA1Mi41NiA0Ni4wNCA4Ni44NCAzOC42OCAxNS4yNCAxNy4xOCAzNy4xNiAyNi45NSA2MC4xMyAyNi44IDM1LjA2LjA5IDY2LjE2LTIyLjQ5IDc2Ljk0LTU1Ljg2IDIyLjUxLTQuNjEgNDEuOTQtMTguNyA1My4zMS0zOC42NyAxNy41Ny0zMC4zMiAxMy41NS02OC41MS05Ljk0LTk0LjUxem0tMTIwLjI4IDE2OC4xMWMtMTQuMDMuMDItMjcuNjItNC44OS0zOC4zOS0xMy44OC40OS0uMjYgMS4zNC0uNzMgMS44OS0xLjA3bDYzLjcyLTM2LjhjMy4yNi0xLjg1IDUuMjYtNS4zMiA1LjI0LTkuMDd2LTg5LjgzbDI2LjkzIDE1LjU1Yy4yOS4xNC40OC40Mi41Mi43NHY3NC4zOWMtLjA0IDMzLjA4LTI2LjgzIDU5LjktNTkuOTEgNTkuOTd6bS0xMjguODQtNTUuMDNjLTcuMDMtMTIuMTQtOS41Ni0yNi4zNy03LjE1LTQwLjE4LjQ3LjI4IDEuMy43OSAxLjg5IDEuMTNsNjMuNzIgMzYuOGMzLjIzIDEuODkgNy4yMyAxLjg5IDEwLjQ3IDBsNzcuNzktNDQuOTJ2MzEuMWMuMDIuMzItLjEzLjYzLS4zOC44M2wtNjQuNDEgMzcuMTljLTI4LjY5IDE2LjUyLTY1LjMzIDYuNy04MS45Mi0yMS45NXptLTE2Ljc3LTEzOS4wOWM3LTEyLjE2IDE4LjA1LTIxLjQ2IDMxLjIxLTI2LjI5IDAgLjU1LS4wMyAxLjUyLS4wMyAyLjJ2NzMuNjFjLS4wMiAzLjc0IDEuOTggNy4yMSA1LjIzIDkuMDZsNzcuNzkgNDQuOTEtMjYuOTMgMTUuNTVjLS4yNy4xOC0uNjEuMjEtLjkxLjA4bC02NC40Mi0zNy4yMmMtMjguNjMtMTYuNTgtMzguNDUtNTMuMjEtMjEuOTUtODEuODl6bTIyMS4yNiA1MS40OS03Ny43OS00NC45MiAyNi45My0xNS41NGMuMjctLjE4LjYxLS4yMS45MS0uMDhsNjQuNDIgMzcuMTljMjguNjggMTYuNTcgMzguNTEgNTMuMjYgMjEuOTQgODEuOTQtNy4wMSAxMi4xNC0xOC4wNSAyMS40NC0zMS4yIDI2LjI4di03NS44MWMuMDMtMy43NC0xLjk2LTcuMi01LjItOS4wNnptMjYuOC00MC4zNGMtLjQ3LS4yOS0xLjMtLjc5LTEuODktMS4xM2wtNjMuNzItMzYuOGMtMy4yMy0xLjg5LTcuMjMtMS44OS0xMC40NyAwbC03Ny43OSA0NC45MnYtMzEuMWMtLjAyLS4zMi4xMy0uNjMuMzgtLjgzbDY0LjQxLTM3LjE2YzI4LjY5LTE2LjU1IDY1LjM3LTYuNyA4MS45MSAyMiA2Ljk5IDEyLjEyIDkuNTIgMjYuMzEgNy4xNSA0MC4xem0tMTY4LjUxIDU1LjQzLTI2Ljk0LTE1LjU1Yy0uMjktLjE0LS40OC0uNDItLjUyLS43NHYtNzQuMzljLjAyLTMzLjEyIDI2Ljg5LTU5Ljk2IDYwLjAxLTU5Ljk0IDE0LjAxIDAgMjcuNTcgNC45MiAzOC4zNCAxMy44OC0uNDkuMjYtMS4zMy43My0xLjg5IDEuMDdsLTYzLjcyIDM2LjhjLTMuMjYgMS44NS01LjI2IDUuMzEtNS4yNCA5LjA2bC0uMDQgODkuNzl6bTE0LjYzLTMxLjU0IDM0LjY1LTIwLjAxIDM0LjY1IDIwdjQwLjAxbC0zNC42NSAyMC0zNC42NS0yMHoiLz48L3N2Zz4K&logoColor=white)
-![ABAP](https://img.shields.io/badge/ABAP-0FAAFF?style=flat-square&logo=sap&logoColor=white)
-![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?style=flat-square&logo=supabase&logoColor=white)
-![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
-
-</div>
-
----
-
-## 📊 GitHub Activity
-
-<div align="center">
-
-![BoxLogoDev's GitHub Stats](https://github-stats-psi-coral.vercel.app/api?username=BoxLogoDev&show_icons=true&theme=buefy&hide_border=true&count_private=true&include_all_commits=true)
-![BoxLogoDev's Top Languages](https://github-stats-psi-coral.vercel.app/api/top-langs/?username=BoxLogoDev&layout=compact&theme=buefy&hide_border=true&langs_count=8)
-
-</div>
-
----
-
-## 💡 Working Style
-
-```
-✦ 반복 업무 → 시스템으로 전환       Turn repetitive work into systems
-✦ 데모용 AI보다 실용 자동화 추구     Prefer practical automation over demo-only AI
-✦ 구현만큼 제품 명확성도 중시        Care about product clarity as much as implementation
-```
-
----
-
-<div align="center">
-
-**현재 탐색 중 Currently Exploring**
-
-`SAP AI Copilots` · `Coding Agent Orchestration` · `Knowledge Systems`
-
----
-
-*"좋은 도구는 쓰는 사람이 눈치채지 못할 만큼 자연스럽다."*
-
-</div>
+- **SAP:** ABAP, ABAP Cloud / RAP, S/4HANA (cloud and on-premise), FI, CO, TR, Fiori
+- **AI:** RAG, MCP servers, LLM agents, eval design, in TypeScript and Python
+- **Certified:** SAP Back-End Developer (ABAP Cloud), SAP ABAP with NetWeaver, SAP FI, Palantir Foundry Foundations
+- **Studied:** accounting, then an MBA in digital transformation
